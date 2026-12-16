@@ -1,0 +1,6 @@
+{
+  "name": "РЕЕСТР WGNR // АРХИВ 2026",
+  "description": "Оперативный архив итогов 2026 года сервера WGNR | Русская Гвардия.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

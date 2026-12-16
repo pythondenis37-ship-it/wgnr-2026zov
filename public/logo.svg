@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" shape-rendering="geometricPrecision">
+  <defs>
+    <clipPath id="leftHalf">
+      <rect x="0" y="0" width="160" height="180" />
+    </clipPath>
+    <clipPath id="rightHalf">
+      <rect x="160" y="0" width="160" height="180" />
+    </clipPath>
+  </defs>
+
+  <!-- Left Flag: White / Blue / Red -->
+  <g clip-path="url(#leftHalf)">
+    <rect x="0" y="0" width="160" height="60" fill="#ffffff" />
+    <rect x="0" y="60" width="160" height="60" fill="#0039a6" />
+    <rect x="0" y="120" width="160" height="60" fill="#d52b1e" />
+    <!-- Black double-headed eagle left half silhouette -->
+    <g fill="#050505">
+      <!-- Crown top -->
+      <path d="M160 8 L148 16 L152 24 L160 24 Z" />
+      <!-- Left crown -->
+      <path d="M132 22 L124 28 L130 33 L138 29 Z" />
+      <!-- Left head & beak -->
+      <path d="M160 44 C150 44 146 38 140 34 C133 30 124 31 118 37 C124 38 128 40 130 43 C124 44 120 47 118 50 C125 49 131 48 136 52 C141 56 146 66 151 74 L160 74 Z" />
+      <!-- Left wing -->
+      <path d="M152 68 C138 56 116 48 92 48 C98 56 108 60 118 62 C102 64 90 68 82 74 C96 76 110 74 122 74 C104 78 92 84 86 92 C100 92 114 88 126 86 C110 92 100 99 96 106 C110 105 124 100 136 96 C126 104 118 112 114 118 C126 116 138 109 148 102 Z" />
+      <!-- Body & shield center -->
+      <path d="M148 70 L160 70 L160 144 L146 138 L144 98 Z" />
+      <!-- Left talon & scepter -->
+      <path d="M146 116 L130 132 L120 128 L114 134 L124 140 L118 156 L124 158 L132 142 L144 134 Z" />
+      <!-- Tail feathers -->
+      <path d="M160 136 L142 162 L150 166 L156 154 L160 172 Z" />
+    </g>
+  </g>
+
+  <!-- Right Flag: White / Black / Red -->
+  <g clip-path="url(#rightHalf)">
+    <rect x="160" y="0" width="160" height="60" fill="#ffffff" />
+    <rect x="160" y="60" width="160" height="60" fill="#050505" />
+    <rect x="160" y="120" width="160" height="60" fill="#d52b1e" />
+
+    <!-- Right half circular patch -->
+    <circle cx="160" cy="90" r="82" fill="#050505" stroke="#ffd100" stroke-width="5" />
+    <circle cx="160" cy="90" r="54" fill="#050505" stroke="#ffd100" stroke-width="3" />
+
+    <!-- Crossed sword -->
+    <g stroke="#ffd100" stroke-width="2" fill="#ffd100">
+      <polygon points="160,90 218,32 224,26 218,40 164,94" />
+      <polygon points="160,90 202,132 208,138 198,136 156,94" />
+      <line x1="204" y1="40" x2="216" y2="52" stroke-width="4" />
+    </g>
+
+    <!-- Maltese cross arm right/top/bottom -->
+    <path d="M160 40 L176 42 L168 72 L198 64 L200 90 L198 116 L168 108 L176 138 L160 140 Z" fill="#1a1a1a" stroke="#ffd100" stroke-width="2" />
+
+    <!-- Center star & ring -->
+    <circle cx="160" cy="90" r="24" fill="#050505" stroke="#ffd100" stroke-width="2.5" />
+    <polygon points="160,68 166,83 182,83 169,93 174,109 160,99 146,109 151,93 138,83 154,83" fill="#ffd100" />
+
+    <!-- Text around rim (right side) -->
+    <text x="164" y="26" fill="#ffd100" font-family="Arial, sans-serif" font-weight="bold" font-size="14" letter-spacing="1">АГНЕР</text>
+    <text x="223" y="94" fill="#ffd100" font-family="Arial, sans-serif" font-weight="bold" font-size="12" transform="rotate(-90 223 94)" text-anchor="middle">ОТВАГА</text>
+    <text x="164" y="164" fill="#ffd100" font-family="Arial, sans-serif" font-weight="bold" font-size="14" letter-spacing="1">РОДИНА</text>
+  </g>
+
+  <!-- Center seam -->
+  <line x1="160" y1="0" x2="160" y2="180" stroke="#000000" stroke-width="2" />
+</svg>
