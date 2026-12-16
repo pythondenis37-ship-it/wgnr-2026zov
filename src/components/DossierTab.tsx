@@ -107,7 +107,7 @@ const ACHIEVEMENT_EN_BY_ID: Record<string, { title: string; desc: string }> = {
     desc: 'Heavy chat activity logged during the 02:00–05:59 graveyard shift.',
   },
   ivangpt: {
-    title: 'ARTICLE: IVANGPT / WALL OF TEXT',
+    title: 'ARTICLE: IVAN / WALL OF TEXT',
     desc: 'Known for writing massive multi-paragraph manifestos.',
   },
   sailor: {
@@ -838,3 +838,4 @@ export const DossierTab: React.FC<DossierTabProps> = ({
     </div>
   );
 };
+
