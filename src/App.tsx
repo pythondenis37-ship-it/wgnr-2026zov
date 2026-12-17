@@ -480,6 +480,9 @@ export default function App() {
               : 'Data loaded from content.json | Personal dossiers via Supabase'}
           </span>
         </div>
+        <div className="max-w-[1440px] mx-auto text-center font-registry-mono text-[9.5px] text-[#d1dbe6]/80 mt-1.5 lowercase">
+          сделано солевым вездеходом для лучшего сервера❤️
+        </div>
       </footer>
     </div>
   );
