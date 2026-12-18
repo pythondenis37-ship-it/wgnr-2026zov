@@ -60,7 +60,22 @@ export const GlossaryTab: React.FC<GlossaryTabProps> = ({
           )}
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Stacked Cards */}
+        <div className="sm:hidden space-y-2.5">
+          {filteredGlossary.map((item, idx) => (
+            <div key={idx} className="border border-[#0b5da7] bg-[#f8fafc]">
+              <div className="bg-[#eef3f8] border-b border-[#0b5da7] px-2.5 py-1.5 font-registry-mono text-[12px] font-bold text-[#00205b] break-words">
+                {item.term}
+              </div>
+              <div className="p-2.5 text-[12px] text-[#111827] leading-relaxed break-words">
+                {item.meaning}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden sm:block overflow-x-auto">
           <table className="w-full border-collapse border border-[#0b5da7] text-[12px]">
             <thead>
               <tr className="bg-[#00205b] text-white text-left font-registry-mono text-[11px] uppercase">
@@ -116,7 +131,7 @@ export const GlossaryTab: React.FC<GlossaryTabProps> = ({
                   <span className="text-[#4b5563]">{q.date}</span>
                 </div>
               </div>
-              <p className="font-registry-mono text-[12.5px] text-[#111827] leading-relaxed">
+              <p className="font-registry-mono text-[12px] sm:text-[12.5px] text-[#111827] leading-relaxed break-words">
                 «{q.text}»
               </p>
             </div>
