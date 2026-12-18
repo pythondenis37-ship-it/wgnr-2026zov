@@ -157,9 +157,9 @@ export default function App() {
     <div className="min-h-screen bg-[#f4f6f9] text-[#111827] flex flex-col">
       {/* Top Dark Blue Header */}
       <header className="bg-[#00205b] text-white border-b-4 border-[#ffd100]">
-        <div className="max-w-[1440px] mx-auto px-3 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-3 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-3">
           {/* Left: Attached Logo */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <img
               src="/logo.png"
               alt="Герб WGNR"
@@ -171,24 +171,50 @@ export default function App() {
                   img.src = '/assets/aistudio/image_40abdf72.png';
                 }
               }}
-              className="h-14 w-auto max-w-[112px] object-contain border border-[#ffd100] bg-black logo-smooth"
+              className="h-11 sm:h-14 w-auto max-w-[84px] sm:max-w-[112px] object-contain border border-[#ffd100] bg-black logo-smooth"
             />
           </div>
 
           {/* Center: Title & Ironic Subtitle */}
-          <div className="text-center px-2">
-            <h1 className="text-[18px] sm:text-[22px] font-bold tracking-wide uppercase text-white leading-tight">
+          <div className="text-left md:text-center px-1 sm:px-2 min-w-0 flex-1">
+            <h1 className="text-[14px] sm:text-[22px] font-bold tracking-wide uppercase text-white leading-tight break-words">
               РЕЕСТР WGNR // ОПЕРАТИВНЫЙ АРХИВ 2026
             </h1>
-            <p className="text-[11.5px] text-[#ffd100] mt-0.5 font-registry-mono">
+            <p className="text-[10px] sm:text-[11.5px] text-[#ffd100] mt-0.5 font-registry-mono leading-snug">
               {lang === 'ru'
-                ? 'Единая база учёта сообщений, переобуваний и ночных смен «WGNR | Русская Гвардия»'
+                ? 'База учёта сообщений, переобуваний и ночных смен «WGNR | Русская Гвардия»'
                 : 'Centralized Registry of Logs, Flip-Flops & Night Shifts — #chat-of-larpers'}
             </p>
           </div>
 
-          {/* Right: HQ Location Text */}
-          <div className="text-center md:text-right font-registry-mono text-[10.5px] text-[#d1dbe6] shrink-0">
+          {/* Mobile Quick Language Toggle (visible on < lg) */}
+          <div className="lg:hidden shrink-0 border border-[#ffd100] grid grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setLang('ru')}
+              className={`px-2 py-1 text-[10.5px] font-bold uppercase cursor-pointer ${
+                lang === 'ru'
+                  ? 'bg-[#ffd100] text-[#00205b]'
+                  : 'bg-[#00205b] text-white'
+              }`}
+            >
+              RU
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`px-2 py-1 text-[10.5px] font-bold uppercase border-l border-[#ffd100] cursor-pointer ${
+                lang === 'en'
+                  ? 'bg-[#ffd100] text-[#00205b]'
+                  : 'bg-[#00205b] text-white'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          {/* Right: HQ Location Text (Desktop) */}
+          <div className="hidden lg:block text-right font-registry-mono text-[10.5px] text-[#d1dbe6] shrink-0">
             <div className="font-bold text-white">Tolyatti / AvtoVAZ, RF | Konushnya HQ</div>
             <div>PROTO: 2026-ARH // SEC: !ПОДСТРУЮ</div>
           </div>
@@ -197,9 +223,10 @@ export default function App() {
 
       {/* Navigation Tabs Strip */}
       <nav className="bg-[#0b5da7] border-b border-[#00205b]">
-        <div className="max-w-[1440px] mx-auto px-3 flex flex-wrap items-stretch">
-          {TABS.map((tab) => {
+        <div className="max-w-[1440px] mx-auto px-0 md:px-3 grid grid-cols-2 md:flex md:flex-wrap items-stretch">
+          {TABS.map((tab, idx) => {
             const isActive = activeTab === tab.id;
+            const isLast = idx === TABS.length - 1;
             return (
               <button
                 key={tab.id}
@@ -208,7 +235,9 @@ export default function App() {
                   if (tab.id !== 'glossary') setGlossaryInitialFilter('');
                   setActiveTab(tab.id);
                 }}
-                className={`px-3.5 py-2 text-[11.5px] font-bold uppercase tracking-wide border-r border-[#00205b] first:border-l cursor-pointer whitespace-nowrap transition-colors ${
+                className={`px-2 md:px-3.5 py-2.5 md:py-2 text-[10.5px] md:text-[11.5px] font-bold uppercase tracking-wide border-b md:border-b-0 border-r border-[#00205b] md:first:border-l cursor-pointer text-center md:whitespace-nowrap transition-colors ${
+                  isLast ? 'col-span-2 md:col-span-1 border-b-0' : ''
+                } ${
                   isActive
                     ? 'bg-[#ffd100] text-[#00205b]'
                     : 'bg-[#0b5da7] text-white hover:bg-[#00205b]'
@@ -223,7 +252,7 @@ export default function App() {
 
       {/* Marquee Ticker Immediately Below Navigation */}
       <div className="bg-black text-[#ffd100] border-b-2 border-[#0b5da7] overflow-hidden py-1.5 marquee-container">
-        <div className="marquee-track font-registry-mono text-[11.5px] font-bold uppercase tracking-wider">
+        <div className="marquee-track font-registry-mono text-[11px] sm:text-[11.5px] font-bold uppercase tracking-wider">
           <span className="pr-12">{marqueeText}</span>
           <span className="pr-12" aria-hidden="true">
             {marqueeText}
@@ -232,12 +261,96 @@ export default function App() {
       </div>
 
       {/* Main 3-Column Layout (20% / 58% / 22% on Desktop) */}
-      <main className="max-w-[1440px] w-full mx-auto px-3 py-4 flex-1">
+      <main className="max-w-[1440px] w-full mx-auto px-2.5 sm:px-3 py-3 sm:py-4 flex-1">
+        {/* Mobile Quick Command Strip (< lg): Counter + Discord Dossier + Inline Search */}
+        <div className="lg:hidden mb-3 space-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="bg-[#d90000] border-2 border-[#8f0000] text-white px-3 py-2 flex items-center justify-between gap-2">
+              <div>
+                <div className="font-registry-mono text-[9.5px] uppercase tracking-wider text-[#ffd100]">
+                  {lang === 'ru' ? 'РЕЕСТР СООБЩЕНИЙ' : 'MESSAGE COUNTER'}
+                </div>
+                <div className="font-registry-mono text-[22px] font-bold leading-tight tabular-nums">
+                  {content.meta.chat_msgs.toLocaleString('ru-RU')}
+                </div>
+              </div>
+              <div className="text-right font-registry-mono text-[10px] leading-snug">
+                <div className="font-bold text-white">
+                  {lang === 'ru' ? 'за 2026 год' : 'in 2026'}
+                </div>
+                <div className="text-[#ffd100]">
+                  {lang === 'ru' ? 'Пик:' : 'Peak:'} {content.meta.peak_day}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (user) {
+                  setActiveTab('dossier');
+                } else {
+                  setActiveTab('dossier');
+                  handleLogin();
+                }
+              }}
+              disabled={authLoading}
+              className="w-full bg-[#00205b] hover:bg-[#0b5da7] text-[#ffd100] border-2 border-[#0b5da7] px-3 py-2.5 text-center font-bold uppercase text-[11.5px] tracking-wide cursor-pointer disabled:opacity-60"
+            >
+              {user
+                ? lang === 'ru'
+                  ? `[ МОЁ ДЕЛО: ${userDisplayName} ]`
+                  : `[ MY DOSSIER: ${userDisplayName} ]`
+                : lang === 'ru'
+                  ? '[ ВОЙТИ ЧЕРЕЗ DISCORD / МОЁ ДЕЛО ]'
+                  : '[ SIGN IN WITH DISCORD / MY DOSSIER ]'}
+            </button>
+          </div>
+
+          <form
+            onSubmit={handleSearchSubmit}
+            className="flex items-stretch gap-1.5 bg-white border border-[#0b5da7] p-1.5"
+          >
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => handleSearchInput(e.target.value)}
+              placeholder={
+                lang === 'ru'
+                  ? 'Поиск по фигурантам или ключевым словам...'
+                  : 'Search subjects or keywords...'
+              }
+              className="flex-1 min-w-0 border border-[#0b5da7] bg-[#f8fafc] px-2.5 py-1.5 text-[12px] text-[#111827] focus:outline-none focus:border-[#00205b]"
+            />
+            <button
+              type="submit"
+              className="bg-[#0b5da7] hover:bg-[#00205b] text-white text-[11px] font-bold uppercase px-3 py-1.5 border border-[#00205b] cursor-pointer shrink-0"
+            >
+              {lang === 'ru' ? 'Найти' : 'Find'}
+            </button>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="bg-[#f4f6f9] hover:bg-[#e1e8f0] text-[#00205b] text-[11px] font-bold uppercase px-2.5 py-1.5 border border-[#0b5da7] cursor-pointer shrink-0"
+              >
+                X
+              </button>
+            )}
+          </form>
+
+          {authError && (
+            <div className="border border-[#d90000] bg-[#fff5f5] p-2 text-[11px] text-[#d90000] font-bold">
+              {authError}
+            </div>
+          )}
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-[20%_minmax(0,58%)_22%] gap-3 items-start">
-          {/* LEFT COLUMN (~20%) */}
-          <aside className="space-y-3">
-            {/* Red Counter Square */}
-            <div className="bg-[#d90000] border-2 border-[#8f0000] text-white p-4 text-center">
+          {/* LEFT COLUMN (~20% on Desktop, order-2 on Mobile) */}
+          <aside className="space-y-3 order-2 lg:order-1">
+            {/* Red Counter Square (Desktop) */}
+            <div className="hidden lg:block bg-[#d90000] border-2 border-[#8f0000] text-white p-4 text-center">
               <div className="font-registry-mono text-[10px] uppercase tracking-widest border-b border-white/40 pb-1 mb-2">
                 {lang === 'ru' ? 'РЕЕСТР СООБЩЕНИЙ' : 'MESSAGE COUNTER'}
               </div>
@@ -254,8 +367,9 @@ export default function App() {
               </div>
             </div>
 
-            {/* Search Box */}
-            <RegistryPanel title={lang === 'ru' ? 'ПОИСК ПО БАЗЕ' : 'SEARCH REGISTRY'}>
+            {/* Search Box (Desktop) */}
+            <div className="hidden lg:block">
+              <RegistryPanel title={lang === 'ru' ? 'ПОИСК ПО БАЗЕ' : 'SEARCH REGISTRY'}>
               <form onSubmit={handleSearchSubmit} className="space-y-2">
                 <input
                   type="text"
@@ -287,6 +401,7 @@ export default function App() {
                 </div>
               </form>
             </RegistryPanel>
+            </div>
 
             {/* Divisions */}
             <RegistryPanel title={lang === 'ru' ? 'НАШИ ПОДРАЗДЕЛЕНИЯ' : 'OUR DIVISIONS'}>
@@ -319,8 +434,8 @@ export default function App() {
             </RegistryPanel>
           </aside>
 
-          {/* CENTER COLUMN (~58%) */}
-          <section className="min-w-0">
+          {/* CENTER COLUMN (~58% on Desktop, order-1 on Mobile) */}
+          <section className="min-w-0 order-1 lg:order-2">
             {activeTab === 'summary' && <SummaryTab content={content} lang={lang} />}
             {activeTab === 'suspects' && (
               <SuspectsTab
@@ -352,9 +467,9 @@ export default function App() {
             )}
           </section>
 
-          {/* RIGHT COLUMN (~22%) */}
-          <aside className="space-y-3">
-            {/* Primary Discord Banner Button */}
+          {/* RIGHT COLUMN (~22% on Desktop, order-3 on Mobile) */}
+          <aside className="space-y-3 order-3">
+            {/* Primary Discord Banner Button (Desktop) */}
             <button
               type="button"
               onClick={() => {
@@ -366,7 +481,7 @@ export default function App() {
                 }
               }}
               disabled={authLoading}
-              className="w-full bg-[#00205b] hover:bg-[#0b5da7] text-[#ffd100] border-2 border-[#0b5da7] px-3 py-3 text-center font-bold uppercase text-[12px] tracking-wide cursor-pointer disabled:opacity-60"
+              className="hidden lg:block w-full bg-[#00205b] hover:bg-[#0b5da7] text-[#ffd100] border-2 border-[#0b5da7] px-3 py-3 text-center font-bold uppercase text-[12px] tracking-wide cursor-pointer disabled:opacity-60"
             >
               {user
                 ? lang === 'ru'
@@ -378,12 +493,13 @@ export default function App() {
             </button>
 
             {authError && (
-              <div className="border border-[#d90000] bg-[#fff5f5] p-2 text-[11px] text-[#d90000] font-bold">
+              <div className="hidden lg:block border border-[#d90000] bg-[#fff5f5] p-2 text-[11px] text-[#d90000] font-bold">
                 {authError}
               </div>
             )}
 
-            {/* Access & Language Block */}
+            {/* Access & Language Block (Desktop) */}
+            <div className="hidden lg:block">
             <RegistryPanel title={lang === 'ru' ? 'ДОСТУП И ЯЗЫК' : 'ACCESS & LANGUAGE'}>
               <div className="space-y-2.5">
                 <div>
@@ -441,6 +557,7 @@ export default function App() {
                 </div>
               </div>
             </RegistryPanel>
+            </div>
 
             {/* Statham Interrogation Widget */}
             <RegistryPanel
@@ -449,10 +566,10 @@ export default function App() {
             >
               <div className="space-y-2.5">
                 <div className="border border-[#9fb9d3] bg-[#f8fafc] p-2.5">
-                  <div className="font-registry-mono text-[10.5px] font-bold text-[#00205b] mb-1">
+                  <div className="font-registry-mono text-[10.5px] font-bold text-[#00205b] mb-1 break-words">
                     {currentQuote.author} [{currentQuote.date}]
                   </div>
-                  <p className="font-registry-mono text-[11.5px] text-[#111827] leading-relaxed">
+                  <p className="font-registry-mono text-[11.5px] text-[#111827] leading-relaxed break-words">
                     «{currentQuote.text}»
                   </p>
                 </div>
@@ -472,7 +589,7 @@ export default function App() {
 
       {/* Old-school Registry Footer */}
       <footer className="bg-[#00205b] text-[#d1dbe6] border-t-2 border-[#0b5da7] py-2.5 px-3 mt-4">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 font-registry-mono text-[10.5px]">
+        <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-center sm:text-left font-registry-mono text-[10.5px]">
           <span>РЕЕСТР WGNR // ОПЕРАТИВНЫЙ АРХИВ 2026</span>
           <span>
             {lang === 'ru'
