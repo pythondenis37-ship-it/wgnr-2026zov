@@ -78,40 +78,40 @@ export const SummaryTab: React.FC<SummaryTabProps> = ({ content, lang }) => {
   return (
     <div className="space-y-4">
       {/* Iconic Black & Yellow Poster */}
-      <div className="bg-black text-[#ffd100] border-2 border-[#0b5da7] p-4 sm:p-5">
+      <div className="bg-black text-[#ffd100] border-2 border-[#0b5da7] p-3 sm:p-5">
         <div className="border-b border-[#ffd100]/40 pb-2 mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-registry-mono text-[11px] font-bold uppercase tracking-wider">
+          <span className="font-registry-mono text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider">
             {lang === 'ru'
               ? 'ЭКСТРЕННАЯ СВОДКА РЕЕСТРА // ПРОТОКОЛ №2026-FIN'
               : 'URGENT REGISTRY BULLETIN // PROTOCOL #2026-FIN'}
           </span>
-          <span className="font-registry-mono text-[11px] bg-[#ffd100] text-black px-1.5 py-0.5 font-bold">
+          <span className="font-registry-mono text-[10.5px] sm:text-[11px] bg-[#ffd100] text-black px-1.5 py-0.5 font-bold">
             11.12.2026
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3 border-b border-[#ffd100]/40 pb-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-3 border-b border-[#ffd100]/40 pb-3">
           <div>
-            <div className="font-registry-mono text-[28px] sm:text-[32px] font-bold leading-none tabular-nums">
+            <div className="font-registry-mono text-[24px] sm:text-[32px] font-bold leading-none tabular-nums">
               {formattedMsgs}
             </div>
-            <div className="text-[11px] uppercase mt-1 text-[#ffe566]">
+            <div className="text-[10.5px] sm:text-[11px] uppercase mt-1 text-[#ffe566]">
               {lang === 'ru' ? 'сообщений в реестре' : 'messages logged'}
             </div>
           </div>
           <div>
-            <div className="font-registry-mono text-[28px] sm:text-[32px] font-bold leading-none tabular-nums">
+            <div className="font-registry-mono text-[24px] sm:text-[32px] font-bold leading-none tabular-nums">
               {formattedMemes}
             </div>
-            <div className="text-[11px] uppercase mt-1 text-[#ffe566]">
+            <div className="text-[10.5px] sm:text-[11px] uppercase mt-1 text-[#ffe566]">
               {lang === 'ru' ? 'мемов в #прикольчики' : 'posts in #prikolchiki'}
             </div>
           </div>
-          <div>
-            <div className="font-registry-mono text-[18px] sm:text-[20px] font-bold leading-tight tabular-nums">
+          <div className="col-span-2 sm:col-span-1 border-t border-[#ffd100]/25 pt-2 sm:border-t-0 sm:pt-0">
+            <div className="font-registry-mono text-[16px] sm:text-[20px] font-bold leading-tight tabular-nums">
               {content.meta.peak_day}
             </div>
-            <div className="text-[11px] uppercase mt-1 text-[#ffe566]">
+            <div className="text-[10.5px] sm:text-[11px] uppercase mt-1 text-[#ffe566]">
               {lang === 'ru' ? 'суточный пик активности' : '24h activity peak'}
             </div>
           </div>
