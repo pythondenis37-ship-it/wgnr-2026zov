@@ -166,7 +166,7 @@ export const SuspectsTab: React.FC<SuspectsTabProps> = ({
                 key={cat.id}
                 type="button"
                 onClick={() => onCategoryChange(cat.id)}
-                className={`px-2.5 py-1 text-[11px] font-bold uppercase border border-[#0b5da7] cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 py-1.5 sm:py-1 text-[11px] font-bold uppercase border border-[#0b5da7] cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-[#00205b] text-[#ffd100]'
                     : 'bg-[#f4f6f9] text-[#00205b] hover:bg-[#e1e8f0]'
@@ -225,7 +225,7 @@ export const SuspectsTab: React.FC<SuspectsTabProps> = ({
                     </span>
                   </div>
 
-                  <div className="p-3 text-[12px] text-[#111827] leading-relaxed">
+                  <div className="p-3 text-[12px] text-[#111827] leading-relaxed break-words">
                     {s.dossier}
                   </div>
                 </div>
@@ -235,7 +235,7 @@ export const SuspectsTab: React.FC<SuspectsTabProps> = ({
                     <div className="font-registry-mono text-[10px] font-bold uppercase text-[#0b5da7] mb-0.5">
                       {lang === 'ru' ? 'ХАРАКТЕРНАЯ ЦИТАТА:' : 'NOTABLE QUOTE:'}
                     </div>
-                    <p className="font-registry-mono text-[11.5px] text-[#111827]">
+                    <p className="font-registry-mono text-[11.5px] text-[#111827] break-words">
                       «{s.quote}»
                     </p>
                   </div>
@@ -264,3 +264,4 @@ export const SuspectsTab: React.FC<SuspectsTabProps> = ({
     </div>
   );
 };
+
