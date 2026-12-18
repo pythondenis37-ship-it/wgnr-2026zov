@@ -425,13 +425,13 @@ export const DossierTab: React.FC<DossierTabProps> = ({
         rightLabel={discordId ? `ID: ${discordId}` : 'NO PROVIDER ID'}
       >
         {/* Action Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#d1dbe6]">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-[#d1dbe6]">
           <div>
             <button
               type="button"
               onClick={handleDownloadPng}
               disabled={loading || exporting}
-              className="px-3 py-1.5 bg-[#0b5da7] hover:bg-[#00205b] text-white font-bold uppercase text-[11.5px] border border-[#00205b] cursor-pointer disabled:opacity-60 leading-[1.3]"
+              className="w-full sm:w-auto px-3 py-2 sm:py-1.5 bg-[#0b5da7] hover:bg-[#00205b] text-white font-bold uppercase text-[11.5px] border border-[#00205b] cursor-pointer disabled:opacity-60 leading-[1.3]"
             >
               {exporting
                 ? lang === 'en'
@@ -445,7 +445,7 @@ export const DossierTab: React.FC<DossierTabProps> = ({
           <button
             type="button"
             onClick={onLogout}
-            className="px-3 py-1.5 bg-[#f4f6f9] hover:bg-[#d90000] hover:text-white text-[#00205b] font-bold uppercase text-[11px] border border-[#0b5da7] cursor-pointer leading-[1.3]"
+            className="w-full sm:w-auto px-3 py-2 sm:py-1.5 bg-[#f4f6f9] hover:bg-[#d90000] hover:text-white text-[#00205b] font-bold uppercase text-[11px] border border-[#0b5da7] cursor-pointer leading-[1.3]"
           >
             {lang === 'en' ? '[ SIGN OUT ]' : '[ ВЫЙТИ ИЗ СИСТЕМЫ ]'}
           </button>
@@ -469,7 +469,7 @@ export const DossierTab: React.FC<DossierTabProps> = ({
         {!loading && (
           <div
             ref={dossierCardRef}
-            className="border-2 border-[#00205b] bg-white p-4 space-y-3.5"
+            className="border-2 border-[#00205b] bg-white p-2.5 sm:p-4 space-y-3.5"
           >
             {/* Dossier Header */}
             <div className="bg-[#00205b] text-white p-3 border-b-2 border-[#ffd100]">
@@ -691,7 +691,7 @@ export const DossierTab: React.FC<DossierTabProps> = ({
                     </div>
 
                     {topPostPreview && (
-                      <div className="sm:col-span-3 border border-[#9fb9d3] bg-white px-3 py-2 text-[11.5px] font-registry-mono text-[#111827] leading-[1.35]">
+                      <div className="sm:col-span-3 border border-[#9fb9d3] bg-white px-3 py-2 text-[11.5px] font-registry-mono text-[#111827] leading-[1.35] break-words">
                         <span className="text-[#0b5da7] font-bold uppercase text-[10px] mr-1.5">
                           {lang === 'en' ? 'TOP POST:' : 'Лучший пост:'}
                         </span>
@@ -783,7 +783,7 @@ export const DossierTab: React.FC<DossierTabProps> = ({
                               : 'УЛИКА / ЦИТАТА ГОДА'}
                           </span>
                         </div>
-                        <p className="font-registry-mono text-[12.5px] font-bold text-[#111827] leading-[1.4]">
+                        <p className="font-registry-mono text-[12px] sm:text-[12.5px] font-bold text-[#111827] leading-[1.4] break-words">
                           «{d.lexicon_and_lore.signature_quote}»
                         </p>
                       </div>
@@ -838,4 +838,3 @@ export const DossierTab: React.FC<DossierTabProps> = ({
     </div>
   );
 };
-
