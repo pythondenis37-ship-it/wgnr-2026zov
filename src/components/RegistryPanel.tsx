@@ -18,7 +18,7 @@ export const RegistryPanel: React.FC<RegistryPanelProps> = ({
   return (
     <section className={`border border-[#0b5da7] bg-white ${className}`}>
       <div className="bg-[#0b5da7] text-white px-2.5 py-1.5 flex items-center justify-between gap-2 border-b border-[#00205b]">
-        <h2 className="text-[11px] font-bold uppercase tracking-wider leading-tight">
+        <h2 className="text-[11px] font-bold uppercase tracking-wider leading-tight min-w-0 break-words">
           {title}
         </h2>
         {rightLabel && (
