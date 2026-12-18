@@ -63,7 +63,43 @@ export const EvidenceTab: React.FC<EvidenceTabProps> = ({ content, lang }) => {
             {content.ru.memes.summary}
           </p>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Stacked Cards */}
+          <div className="sm:hidden space-y-2.5">
+            {content.ru.memes.top_posts.map((post) => (
+              <div key={post.rank} className="border border-[#0b5da7] bg-[#f8fafc]">
+                <div className="bg-[#eef3f8] border-b border-[#0b5da7] px-2.5 py-1.5 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-registry-mono text-[11px] font-bold bg-[#00205b] text-[#ffd100] px-1.5 py-0.5 shrink-0">
+                      #{post.rank}
+                    </span>
+                    <span className="font-bold text-[12px] text-[#00205b] truncate">
+                      {post.author}
+                    </span>
+                  </div>
+                  <span className="border border-[#d90000] bg-white text-[#d90000] px-1.5 py-0.5 font-registry-mono text-[10px] font-bold shrink-0">
+                    {post.reactions} РЕАКЦ.
+                  </span>
+                </div>
+                <div className="p-2.5 space-y-2 text-[12px]">
+                  <div className="font-registry-mono text-[10.5px] text-[#4b5563]">
+                    ДАТА: {post.date}
+                  </div>
+                  <p className="text-[#111827] leading-relaxed break-words">{post.desc}</p>
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-center px-2.5 py-1.5 border border-[#00205b] bg-[#0b5da7] text-white text-[11px] font-bold uppercase hover:bg-[#00205b]"
+                  >
+                    Открыть в Discord
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full border-collapse border border-[#0b5da7] text-[12px]">
               <thead>
                 <tr className="bg-[#00205b] text-white text-left font-registry-mono text-[11px] uppercase">
@@ -139,7 +175,27 @@ export const EvidenceTab: React.FC<EvidenceTabProps> = ({ content, lang }) => {
         }
         rightLabel={`${graveyard.length} ПУНКТОВ`}
       >
-        <div className="overflow-x-auto">
+        {/* Mobile Stacked Cards */}
+        <div className="sm:hidden space-y-2.5">
+          {graveyard.map((item, idx) => (
+            <div key={idx} className="border border-[#0b5da7] bg-[#f8fafc]">
+              <div className="bg-[#eef3f8] border-b border-[#0b5da7] px-2.5 py-1.5 flex items-start justify-between gap-2">
+                <div className="font-bold text-[12px] text-[#00205b] break-words min-w-0">
+                  {item.idea}
+                </div>
+                <span className="border-2 border-[#d90000] text-[#d90000] bg-white px-1.5 py-0.5 font-registry-mono text-[9.5px] font-bold uppercase whitespace-nowrap shrink-0">
+                  {item.stamp}
+                </span>
+              </div>
+              <div className="p-2.5 text-[12px] text-[#111827] leading-relaxed break-words">
+                {item.desc}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden sm:block overflow-x-auto">
           <table className="w-full border-collapse border border-[#0b5da7] text-[12px]">
             <thead>
               <tr className="bg-[#00205b] text-white text-left font-registry-mono text-[11px] uppercase">
