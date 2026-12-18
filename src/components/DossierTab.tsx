@@ -222,6 +222,10 @@ export const DossierTab: React.FC<DossierTabProps> = ({
   const [wrappedData, setWrappedData] = useState<WrappedDossierData | null>(null);
   const [fetchedForId, setFetchedForId] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
+  const [showLookup, setShowLookup] = useState(false);
+  const [lookupInput, setLookupInput] = useState('');
+  const [lookupValidation, setLookupValidation] = useState<string | null>(null);
+  const [targetDiscordId, setTargetDiscordId] = useState<string | null>(null);
   const dossierCardRef = useRef<HTMLDivElement>(null);
 
   // CRITICAL: Use Discord provider_id or identities[0].id — NEVER user.id (Supabase UUID)
@@ -230,18 +234,35 @@ export const DossierTab: React.FC<DossierTabProps> = ({
     user?.identities?.[0]?.id ||
     null;
 
-  const fallbackName =
-    (user?.user_metadata?.full_name as string | undefined) ||
-    (user?.user_metadata?.name as string | undefined) ||
-    (user?.user_metadata?.preferred_username as string | undefined) ||
-    (lang === 'en' ? 'STABLE AGENT' : 'АГЕНТ КОНЮШНИ');
+  const activeDiscordId = user ? targetDiscordId || discordId : null;
+  const isViewingOther = Boolean(user && targetDiscordId && targetDiscordId !== discordId);
 
-  const avatarUrl = (user?.user_metadata?.avatar_url as string | undefined) || '';
+  const fallbackName = isViewingOther
+    ? lang === 'en'
+      ? `SUBJECT ${activeDiscordId}`
+      : `ФИГУРАНТ ${activeDiscordId}`
+    : (user?.user_metadata?.full_name as string | undefined) ||
+      (user?.user_metadata?.name as string | undefined) ||
+      (user?.user_metadata?.preferred_username as string | undefined) ||
+      (lang === 'en' ? 'STABLE AGENT' : 'АГЕНТ КОНЮШНИ');
+
+  const avatarUrl = isViewingOther
+    ? ''
+    : (user?.user_metadata?.avatar_url as string | undefined) || '';
+
+  useEffect(() => {
+    if (!user) {
+      setTargetDiscordId(null);
+      setShowLookup(false);
+      setLookupInput('');
+      setLookupValidation(null);
+    }
+  }, [user]);
 
   useEffect(() => {
     let active = true;
     async function loadWrapped() {
-      if (!user || !discordId) {
+      if (!user || !activeDiscordId) {
         setWrappedData(null);
         setFetchedForId(null);
         return;
@@ -253,7 +274,7 @@ export const DossierTab: React.FC<DossierTabProps> = ({
         const { data, error } = await supabase
           .from('user_wrapped')
           .select('data')
-          .eq('discord_id', String(discordId))
+          .eq('discord_id', String(activeDiscordId))
           .maybeSingle();
 
         if (!active) return;
@@ -263,7 +284,7 @@ export const DossierTab: React.FC<DossierTabProps> = ({
           setWrappedData(null);
         } else {
           setWrappedData(normalizeWrappedPayload(data?.data));
-          setFetchedForId(String(discordId));
+          setFetchedForId(String(activeDiscordId));
         }
       } catch (err) {
         if (!active) return;
@@ -284,7 +305,34 @@ export const DossierTab: React.FC<DossierTabProps> = ({
     return () => {
       active = false;
     };
-  }, [user, discordId, lang]);
+  }, [user, activeDiscordId, lang]);
+
+  const handleLookupSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
+    const cleaned = lookupInput.trim();
+    if (!cleaned) {
+      setLookupValidation(
+        lang === 'en' ? 'Enter a Discord ID to search.' : 'Введите Discord ID для поиска.'
+      );
+      return;
+    }
+    if (!/^\d{5,25}$/.test(cleaned)) {
+      setLookupValidation(
+        lang === 'en'
+          ? 'Discord ID must contain only digits (5–25 characters).'
+          : 'Discord ID должен состоять только из цифр (от 5 до 25 символов).'
+      );
+      return;
+    }
+    setLookupValidation(null);
+    setTargetDiscordId(cleaned === discordId ? null : cleaned);
+  };
+
+  const handleResetToSelf = () => {
+    setTargetDiscordId(null);
+    setLookupValidation(null);
+  };
 
   const handleDownloadPng = async () => {
     if (!dossierCardRef.current) return;
@@ -297,7 +345,7 @@ export const DossierTab: React.FC<DossierTabProps> = ({
       });
       const dataUrl = canvas.toDataURL('image/png');
       const link = document.createElement('a');
-      link.download = `wgnr-dossier-${discordId || '0000'}.png`;
+      link.download = `wgnr-dossier-${activeDiscordId || '0000'}.png`;
       link.href = dataUrl;
       link.click();
     } catch (err) {
@@ -422,11 +470,11 @@ export const DossierTab: React.FC<DossierTabProps> = ({
     <div className="space-y-4">
       <RegistryPanel
         title={lang === 'en' ? 'PERSONAL FILE // DB RECORD' : 'ЛИЧНОЕ ДЕЛО ФИГУРАНТА // ВЫПИСКА ИЗ БД'}
-        rightLabel={discordId ? `ID: ${discordId}` : 'NO PROVIDER ID'}
+        rightLabel={activeDiscordId ? `ID: ${activeDiscordId}` : 'NO PROVIDER ID'}
       >
         {/* Action Bar */}
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-[#d1dbe6]">
-          <div>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
             <button
               type="button"
               onClick={handleDownloadPng}
@@ -441,6 +489,29 @@ export const DossierTab: React.FC<DossierTabProps> = ({
                   ? 'DOWNLOAD DOSSIER (PNG)'
                   : 'Скачать досье (PNG)'}
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowLookup((prev) => !prev);
+                setLookupValidation(null);
+              }}
+              className={`w-full sm:w-auto px-3 py-2 sm:py-1.5 font-bold uppercase text-[11.5px] border border-[#00205b] cursor-pointer leading-[1.3] ${
+                showLookup
+                  ? 'bg-[#00205b] text-[#ffd100]'
+                  : 'bg-[#eef3f8] hover:bg-[#0b5da7] hover:text-white text-[#00205b]'
+              }`}
+            >
+              {lang === 'en' ? 'FIND ANOTHER USER' : 'Найти другого пользователя'}
+            </button>
+            {isViewingOther && (
+              <button
+                type="button"
+                onClick={handleResetToSelf}
+                className="w-full sm:w-auto px-3 py-2 sm:py-1.5 bg-[#ffd100] hover:bg-[#e5bc00] text-[#00205b] font-bold uppercase text-[11.5px] border border-[#00205b] cursor-pointer leading-[1.3]"
+              >
+                {lang === 'en' ? 'MY DOSSIER' : 'Моё дело'}
+              </button>
+            )}
           </div>
           <button
             type="button"
@@ -450,6 +521,75 @@ export const DossierTab: React.FC<DossierTabProps> = ({
             {lang === 'en' ? '[ SIGN OUT ]' : '[ ВЫЙТИ ИЗ СИСТЕМЫ ]'}
           </button>
         </div>
+
+        {/* Lookup User by Discord ID Form */}
+        {showLookup && (
+          <div className="mb-3 border border-[#0b5da7] bg-[#eef3f8] p-3 space-y-2">
+            <div className="font-registry-mono text-[11px] font-bold uppercase text-[#00205b]">
+              {lang === 'en'
+                ? 'DATABASE LOOKUP // ENTER TARGET DISCORD ID'
+                : 'ЗАПРОС ПО БАЗЕ // ВВЕДИТЕ DISCORD ID ФИГУРАНТА'}
+            </div>
+            <form onSubmit={handleLookupSubmit} className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                inputMode="numeric"
+                value={lookupInput}
+                onChange={(e) => {
+                  setLookupInput(e.target.value);
+                  if (lookupValidation) setLookupValidation(null);
+                }}
+                placeholder={
+                  lang === 'en'
+                    ? 'Discord ID (e.g. 123456789012345678)...'
+                    : 'Discord ID (например: 123456789012345678)...'
+                }
+                className="flex-1 min-w-0 border border-[#0b5da7] bg-white px-2.5 py-1.5 font-registry-mono text-[12px] text-[#111827] focus:outline-none focus:border-[#00205b]"
+              />
+              <div className="flex gap-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex-1 sm:flex-initial px-3.5 py-1.5 bg-[#00205b] hover:bg-[#0b5da7] text-[#ffd100] font-bold uppercase text-[11px] border border-[#00205b] cursor-pointer disabled:opacity-60"
+                >
+                  {lang === 'en' ? 'LOOKUP BY ID' : 'Найти по ID'}
+                </button>
+                {isViewingOther && (
+                  <button
+                    type="button"
+                    onClick={handleResetToSelf}
+                    className="px-3 py-1.5 bg-white hover:bg-[#f4f6f9] text-[#00205b] font-bold uppercase text-[11px] border border-[#0b5da7] cursor-pointer"
+                  >
+                    {lang === 'en' ? 'RESET' : 'Сброс'}
+                  </button>
+                )}
+              </div>
+            </form>
+            {lookupValidation && (
+              <div className="font-registry-mono text-[11px] font-bold text-[#d90000]">
+                {lookupValidation}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Active Target Banner when viewing another user */}
+        {isViewingOther && (
+          <div className="mb-3 border-2 border-[#0b5da7] bg-[#fffbe6] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+            <span className="font-registry-mono font-bold text-[#00205b]">
+              {lang === 'en'
+                ? `VIEWING EXTERNAL FILE // DISCORD_ID: ${activeDiscordId}`
+                : `ПРОСМОТР ЧУЖОГО ДОСЬЕ // DISCORD_ID: ${activeDiscordId}`}
+            </span>
+            <button
+              type="button"
+              onClick={handleResetToSelf}
+              className="px-2.5 py-1 border border-[#00205b] bg-white text-[10.5px] font-bold uppercase text-[#00205b] hover:bg-[#00205b] hover:text-[#ffd100] cursor-pointer"
+            >
+              {lang === 'en' ? 'RETURN TO MY FILE' : 'Вернуться к моему делу'}
+            </button>
+          </div>
+        )}
 
         {loading && (
           <div className="border border-[#0b5da7] bg-[#f8fafc] p-4 font-registry-mono text-[12px] text-[#00205b]">
@@ -498,7 +638,7 @@ export const DossierTab: React.FC<DossierTabProps> = ({
                       {subjectName}
                     </div>
                     <div className="font-registry-mono text-[11px] text-[#d1dbe6] mt-0.5 leading-[1.3]">
-                      DISCORD_ID: {discordId || 'UNKNOWN'}
+                      DISCORD_ID: {activeDiscordId || 'UNKNOWN'}
                     </div>
                   </div>
                 </div>
